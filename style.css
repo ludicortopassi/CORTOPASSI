@@ -142,3 +142,18 @@ body::after{content:none}
 .case-cover{margin:32px 0 48px;width:100%}.case-cover img{display:block;width:100%;max-height:80vh;object-fit:contain;background:#e8e5db}
 .case-read-more{border-bottom:1px solid currentColor;padding-bottom:18px;margin-top:20px}.case-read-more summary{cursor:pointer;font-weight:600;padding:12px 0;color:var(--ink)}.case-read-more[open] summary{margin-bottom:18px}.case-read-more summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .gallery .project-film video{display:block;width:100%;height:auto}.contact-links{flex-wrap:wrap}.contact-links a{max-width:100%}
+
+/* Subtle movement for project cards, with keyboard and reduced-motion support. */
+@media (prefers-reduced-motion:no-preference){
+  .project-grid .project{transition:transform .25s ease}
+  .project-grid .project .art img{transition:transform .35s ease}
+  .project-grid .project .project-meta>span{transition:transform .25s ease}
+  .project-grid .project:focus-visible{transform:translateY(-4px)}
+  .project-grid .project:focus-visible .art img{transform:scale(1.025)}
+  @media (hover:hover) and (pointer:fine){
+    .project-grid .project:hover{transform:translateY(-4px);text-decoration:none}
+    .project-grid .project:hover .art{filter:none}
+    .project-grid .project:hover .art img{transform:scale(1.025)}
+    .project-grid .project:hover .project-meta>span{transform:translate(3px,-3px)}
+  }
+}
